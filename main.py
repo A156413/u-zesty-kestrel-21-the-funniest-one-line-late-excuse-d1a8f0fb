@@ -16,9 +16,14 @@ EXCUSE = (
 
 
 def write_entry() -> None:
-    """Validate the line, then write it where the grader collects it."""
-    assert EXCUSE.strip(), "entry must not be blank"
-    assert "\n" not in EXCUSE, "entry must stay on one line"
+    """Validate the line, then write it where the grader collects it.
+
+    The gate counts characters, not bytes, so the length check below
+    intentionally uses len() on the decoded string.
+    """
+    assert EXCUSE.strip() == EXCUSE and EXCUSE, "entry must not be blank/padded"
+    assert "\n" not in EXCUSE and "\r" not in EXCUSE, "entry must stay on one line"
+    assert EXCUSE[-1] in ".!?", "a late excuse should still end like a sentence"
     assert len(EXCUSE) <= MAX_CHARS, (
         f"entry is {len(EXCUSE)} chars, over the {MAX_CHARS} limit"
     )
